@@ -1,0 +1,13 @@
+.pv-lead{margin-block:18px;min-width:0}
+.pv-lead h2{margin:.5rem 0 .35rem}
+.pv-lead-form{display:grid;gap:12px}
+.pv-lead fieldset{margin:0;min-width:0;border:1px solid #8784b95c;border-radius:12px;padding:12px}
+.pv-lead legend{font-weight:700;padding-inline:.4em}
+.pv-lead-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:10px}
+.pv-lead-fields[hidden],.pv-lead [hidden]{display:none}
+.pv-lead-fields label{display:grid;gap:4px;min-width:0}
+.pv-lead-fields input{width:100%;min-width:0}
+.pv-lead-check{display:flex;gap:8px;align-items:flex-start;margin-block:12px}
+.pv-lead-check input{width:auto;flex:none;min-width:auto}
+.pv-lead .pv-lead-run{justify-self:start;background:var(--accent-bg,#eeeaff);color:#342597}
+.pv-lead-output:not(:empty){display:block;padding:12px;border:1px solid #a5ebbc66;background:#31915a20;border-radius:10px;font-weight:650}
