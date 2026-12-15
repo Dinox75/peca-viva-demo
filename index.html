@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Peça Viva • Demo de colecionáveis 3D</title><meta name="description" content="Descubra como uma figura impressa em 3D ganha cor e vira uma peça de coleção."><link rel="stylesheet" href="./vitrine.css?v=8"><script src="./vitrine.js?v=8" defer></script>
+<link rel="stylesheet" href="./catalog.css?v=9"><script src="./catalog.js?v=8" defer></script><script src="./sound.js?v=8" defer></script><script src="./horizonte.js?v=9" defer></script>
+<header class="nav"><a class="wordmark mini-mark" href="./" aria-label="Peça Viva, início"><svg aria-hidden="true" viewBox="0 0 44 40"><path d="M2 29l20 9 20-9M2 22l20 9 20-9M2 14l20-10 20 10-20 9z"/></svg>Peça<span>Viva</span><i>.</i></a><nav aria-label="Navegação"><button type="button" class="pv-sound" id="pv-sound" aria-label="Som ambiente" aria-pressed="false" title="Ligar ou pausar som ambiente"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="silent" d="m16 9 5 6m0-6-5 6"/><path class="wave" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg><span>Som</span></button><span role="status" class="pv-sound-status" id="pv-sound-status"></span><a class="cta secondary" href="#catalogo">Catálogo</a></nav></header>
+<audio id="pv-ambient" preload="none" loop src="./atelier-ambient.mp3"></audio>
+<main>
+<section class="lead" aria-labelledby="lead-title">
+ <div class="lead-copy">
+   <span class="lead-tag"><i aria-hidden="true"></i> ATELIÊ DE IMPRESSÃO 3D</span>
+   <h1 class="lead-title" id="lead-title" aria-label="Peça Viva"><span class="logo-peca" data-sheen="Peça" aria-hidden="true">Peça</span><span class="logo-viva" data-sheen="Viva." aria-hidden="true">Viva<small>.</small></span></h1>
+   <p>Impressão 3D, cor e acabamento à mão. Descubra como uma ideia ganha forma, camada por camada.</p>
+   <a class="cta" href="#transformacao">Ver a transformação</a> <a class="cta secondary" href="#catalogo">Ver catálogo</a>
+ </div>
+ <figure class="lead-art">
+   <img src="./hero-trio-v4.webp" alt="Três modelos conceituais de action figures: uma figura cinza inclinada, uma figura pintada em pé e um brinquedo inclinado" fetchpriority="high">
+ </figure>
+</section>
+<section class="story" id="transformacao" aria-label="Da impressão à pintura">
+<div class="canvas"><div class="pv-story-track" aria-hidden="true"></div><div class="back" aria-hidden="true"><div></div><div></div><div></div></div>
+<div class="frame">
+<div class="copy one"><span class="tag">ATELIÊ DE COLECIONÁVEIS</span><h1>Da primeira<br>camada à<br><em>peça viva.</em></h1><p>Impressão 3D e pintura à mão pra dar forma à sua próxima peça de coleção.</p><a class="cta" href="#catalogo">Ver os conceitos</a></div>
+<div class="copy two"><span class="tag">PINTURA À MÃO</span><h2>É aqui que<br>a peça <em>ganha cor.</em></h2><p>A luz pega na borda do visor. A sombra marca as dobras da jaqueta. Cada camada de tinta traz um detalhe à tona.</p></div>
+<div class="copy three"><span class="tag">ESTUDO DE PERSONAGEM</span><h2>Guardião<br><em>da Serra.</em></h2><p>Da arte de referência à figura colecionável. Conheça o conceito que abre a Peça Viva.</p><a class="cta" href="#catalogo">Ver os conceitos</a></div>
+<div class="figure"><canvas class="turntable" width="288" height="336" role="img" aria-label="Modelo 3D conceitual do Guardião da Serra; gira e ganha cor conforme você rola" hidden></canvas><img class="base" src="./figure.webp" alt="Action figure do Guardião da Serra, de corpo inteiro sobre uma base de rocha"><img class="paint" src="./figure.webp" alt=""></div>
+<figure class="art"><img src="./art-pose-v3.webp" alt="Arte 2D de referência do Guardião da Serra"><figcaption>Arte de referência</figcaption></figure>
+<div class="scroll-direction" aria-hidden="true"><span>↓</span> Role para ver a peça ganhar vida</div><div class="controls" aria-label="Cenas da transformação"><div class="scene-buttons"><button type="button" data-scene="0" aria-pressed="true">PLA cru</button><button type="button" data-scene="1" aria-pressed="false">Pintura</button><button type="button" data-scene="2" aria-pressed="false">Peça final</button></div></div></div></div>
+</section>
+<section class="pv-catalog" id="catalogo" aria-labelledby="pv-catalog-title">
+  <header><p class="pv-cat-kicker">COLEÇÃO EM DESENVOLVIMENTO</p><h2 id="pv-catalog-title">Ideias para <em>ganhar forma.</em></h2><p>Compare o PLA cru com uma proposta de cor. São estudos visuais, não fotografias de peças prontas.</p></header>
+  <div class="pv-cat-toolbar">
+    <div class="pv-cat-picker" role="group" aria-label="Categoria"><button type="button" data-pv-category="all" aria-pressed="true">Todos</button><button type="button" data-pv-category="figura" aria-pressed="false">Action figures</button><button type="button" data-pv-category="brinquedo" aria-pressed="false">Brinquedos</button><button type="button" data-pv-category="parede" aria-pressed="false">Parede</button></div>
+    <div class="pv-cat-picker" role="group" aria-label="Visualização de acabamento"><button type="button" data-pv-finish="raw" aria-pressed="false">PLA cru</button><button type="button" data-pv-finish="painted" aria-pressed="true">Pintados</button></div>
+  </div>
+  <p class="pv-cat-sr" role="status" aria-live="polite"></p>
+  <div class="pv-cat-grid">
+    <article class="pv-cat-card" data-pv-kind="figura" data-pv-model="Guardião da Serra" data-pv-size="15 a 20 cm">
+      <figure><img src="./figure.webp" loading="lazy" decoding="async" width="300" height="260" alt="Estudo do Guardião da Serra com capacete, mochila e pedestal"><figcaption>Render conceitual</figcaption></figure>
+      <div class="pv-cat-copy"><p class="pv-cat-kicker">01 / FIGURA</p><h3>Guardião da Serra</h3><p>Explorador com visor, mochila e base de rocha. Peça de exposição com detalhes pintados à mão.</p><small>Faixa sugerida: 15 a 20 cm.</small></div>
+    </article>
+    <article class="pv-cat-card" data-pv-kind="brinquedo" data-pv-model="Axolote Pingo" data-pv-size="Até 15 cm">
+      <figure><img src="./catalog-axolote.svg" loading="lazy" decoding="async" width="300" height="260" alt="Ilustração de axolote sorridente com corpo segmentado e brânquias em forma de pétalas"><figcaption>Ilustração 2D</figcaption></figure>
+      <div class="pv-cat-copy"><p class="pv-cat-kicker">02 / BRINQUEDO</p><h3>Axolote Pingo</h3><p>Um bichinho de mesa com cauda articulada. A articulação ainda precisa passar pelo teste físico.</p><small>Faixa sugerida: até 15 cm.</small></div>
+    </article>
+    <article class="pv-cat-card" data-pv-kind="parede" data-pv-model="Brasão Horizonte" data-pv-size="Acima de 20 cm">
+      <figure><img src="./catalog-brasao.svg" loading="lazy" decoding="async" width="300" height="260" alt="Ilustração de brasão original com montanhas e sol, separado em quatro módulos"><figcaption>Ilustração 2D</figcaption></figure>
+      <div class="pv-cat-copy"><p class="pv-cat-kicker">03 / PAREDE</p><h3>Brasão Horizonte</h3><p>Emblema autoral com módulos impressos em separado e montados em um painel de parede.</p><small>216 × 232 mm montado. Protótipo, impressão física pendente.</small><a class="pv-cat-quote" href="#brasao-demonstracao">Ver como as partes se encaixam</a></div>
+    </article>
+  </div>
+  <details class="pv-assembly" id="brasao-demonstracao">
+    <summary>Brasão Horizonte <span>Ver montagem em quatro partes</span></summary>
+    <div class="pv-assembly-grid">
+      <div class="pv-assembly-visual">
+        <picture><img src="./horizonte-montagem.webp" loading="lazy" decoding="async" width="304" height="260" alt="Prévia dos quatro módulos coloridos do Brasão Horizonte separados"></picture>
+        <canvas width="304" height="260" role="img" aria-label="Montagem do brasão simulado com base nos quatro arquivos de impressão" hidden></canvas>
+      </div>
+      <div class="pv-assembly-copy">
+        <h3>Quatro partes, um painel.</h3>
+        <p>Separe e aproxime os módulos. A prévia mostra as malhas do modelo, não apenas uma ilustração. As cores são referência de pintura manual.</p>
+        <div class="pv-assembly-tools" role="group" aria-label="Acabamento do brasão">
+          <button type="button" data-hz-control data-hz-paint="cru" aria-pressed="false" disabled>PLA cru</button>
+          <button type="button" data-hz-control data-hz-paint="pintado" aria-pressed="true" disabled>Pintado</button>
+        </div>
+        <label for="hz-range">Separação dos módulos</label><input type="range" id="hz-range" min="0" max="20" value="20" aria-valuetext="Quatro partes separadas" data-hz-control disabled>
+        <div class="pv-assembly-tools" role="group" aria-label="Vistas da montagem">
+          <button type="button" data-hz-control data-hz-target="0" disabled>Montar</button>
+          <button type="button" data-hz-control data-hz-target="20" disabled>Separar</button>
+          <output for="hz-range">Quatro partes separadas</output>
+        </div>
+        
+        <small>Fixação e encaixe físicos ainda não foram validados.</small>
+      </div>
+    </div>
+  </details>
+  <div class="pv-cat-details"><details><summary>Como tamanho e acabamento afetam o prazo?</summary><p>O tempo de impressão depende do arquivo, da quantidade de material e da necessidade de dividir a peça. Depois entram montagem, pintura e secagem. A equipe só confirma o prazo depois de conferir o modelo e a fila, com envio calculado à parte.</p></details><details><summary>Posso pedir um personagem, escudo ou enviar um modelo?</summary><p>Para o teste, use referências próprias ou com autorização. Baixar ou receber um modelo não garante direito de produzir ou vender. Personagens, escudos e outros símbolos de terceiros precisam de verificação de uso antes de uma encomenda.</p></details><details><summary>Modelos 3D para testar</summary><ul><li><a href="https://www.lucky13toys.com/13-series">Dummy 13 v1.0</a>: figura articulada para impressão, criada por Gabriel Rosiak / Lucky 13 Toys. <a href="https://www.lucky13toys.com/license">Licença CC BY 4.0 para o modelo gratuito</a>.</li><li><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar">Toy Car do Khronos</a>: carrinho colorido em GLB, para visualização. Guido Odendahl / Eric Chadwick, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/ToyCar/LICENSE.md">CC0</a>. Não é um arquivo de fabricação.</li></ul></details></div>
+</section>
+
+
+<section class="afterquote" id="proximos-passos" aria-labelledby="after-title">
+ <div class="after-intro"><span class="tag">DA IDEIA À OFICINA</span><h2 id="after-title">Sua ideia<br><em>tem caminho.</em></h2><p>Veja como uma ideia vira uma peça impressa e pintada à mão. Esta demo não recebe pedidos.</p></div>
+ <div class="after-steps">
+  <details open><summary><span class="after-no" aria-hidden="true">01</span><span><b>Entender a peça</b><small>Referência, tamanho e acabamento</small></span></summary><p>A primeira etapa é entender o tamanho, o acabamento e a referência. Um desenho próprio, uma ideia ou uma descrição já servem como ponto de partida.</p></details>
+  <details><summary><span class="after-no" aria-hidden="true">02</span><span><b>Testar a paleta</b><small>Rascunho antes da pintura</small></span></summary><p>A oficina pode preparar uma prévia de cor. Ela serve pra comparar ideias, não como foto da peça pronta nem promessa de resultado idêntico.</p></details>
+  <details><summary><span class="after-no" aria-hidden="true">03</span><span><b>Combinar a produção</b><small>Revisar a proposta antes de imprimir</small></span></summary><p>Material, acabamento, prazo e valor dependem da peça. Esta demonstração não aceita encomendas.</p></details>
+ </div>
+ <div class="after-faq"><div class="after-faq-title"><span class="tag">SOBRE O PROJETO</span><h3>Dúvidas rápidas</h3></div><div>
+  <details><summary>Preciso ter um arquivo 3D?</summary><p>Não para ver a demonstração. Para imprimir, é necessário um modelo próprio ou autorizado e preparado para fabricação.</p></details>
+  <details><summary>Qual é a diferença entre PLA cru e pintura à mão?</summary><p>O PLA cru é a peça na cor do filamento, sem pintura. Na opção pintada, a peça passa pelo acabamento e recebe as cores à mão.</p></details>
+  <details><summary>Posso encomendar por aqui?</summary><p>Não. Esta página mostra os conceitos, sem cadastro, pedidos ou pagamentos.</p></details>
+ </div></div>
+</section></main>
+<footer><a class="wordmark" href="./">Peça<span>Viva</span><i>.</i></a><p>Protótipo • Guardião da Serra: arte digital conceitual, não fotografia de produto.</p><details><summary>Créditos visuais</summary><a href="https://www.pexels.com/photo/3d-printer-in-a-workshop-19588197/">Oficina</a> · <a href="https://www.pexels.com/photo/hands-applying-paint-on-a-figurine-12640857/">Pintura</a> · <a href="https://www.pexels.com/photo/close-up-of-artistic-painting-tools-on-table-33200140/">Bancada</a> · <a href="https://www.pexels.com/pt-br/license/">Licença Pexels</a></details></footer></html>
