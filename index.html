@@ -1,7 +1,8 @@
 <!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Peça Viva • Demo de colecionáveis 3D</title><meta name="description" content="Descubra como uma figura impressa em 3D ganha cor e vira uma peça de coleção."><link rel="stylesheet" href="./vitrine.css?v=solar-hd1"><script src="./vitrine.js?v=solar-mao2" defer></script>
 <link rel="stylesheet" href="./catalog.css?v=brasoes4"><script src="./catalog.js?v=brasoes4" defer></script><script src="./sound.js?v=8" defer></script><script src="./horizonte.js?v=9" defer></script>
 <link rel="stylesheet" href="./orcamento.css?v=2"><script src="./orcamento.js?v=2" defer></script>
-<header class="nav"><a class="wordmark mini-mark" href="./" aria-label="Peça Viva, início"><svg aria-hidden="true" viewBox="0 0 44 40"><path d="M2 29l20 9 20-9M2 22l20 9 20-9M2 14l20-10 20 10-20 9z"/></svg>Peça<span>Viva</span><i>.</i></a><nav aria-label="Navegação"><button type="button" class="pv-sound" id="pv-sound" aria-label="Som ambiente" aria-pressed="false" title="Ligar ou pausar som ambiente"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="silent" d="m16 9 5 6m0-6-5 6"/><path class="wave" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg><span>Som</span></button><span role="status" class="pv-sound-status" id="pv-sound-status"></span><a class="cta secondary" href="#catalogo">Catálogo</a></nav></header>
+<link rel="stylesheet" href="./refino.css?v=1"><script src="./refino.js?v=1" defer></script>
+<header class="nav"><a class="wordmark mini-mark" href="./" aria-label="Peça Viva, início"><svg aria-hidden="true" viewBox="0 0 44 40"><path d="M2 29l20 9 20-9M2 22l20 9 20-9M2 14l20-10 20 10-20 9z"/></svg>Peça<span>Viva</span><i>.</i></a><nav aria-label="Navegação"><button type="button" class="pv-sound" id="pv-sound" aria-label="Som ambiente" aria-pressed="false" title="Ligar ou pausar som ambiente"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="silent" d="m16 9 5 6m0-6-5 6"/><path class="wave" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg><span>Som</span></button><span role="status" class="pv-sound-status" id="pv-sound-status"></span><a class="cta secondary pv-nav-catalog" href="#catalogo">Catálogo</a><a class="pv-nav-quote" href="#orcamento">Orçamento</a></nav></header>
 <audio id="pv-ambient" preload="none" loop src="./atelier-ambient.mp3"></audio>
 <main>
 <section class="lead" aria-labelledby="lead-title">
@@ -80,13 +81,18 @@
 </section>
 
 
+<aside class="pv-catalog-bridge" aria-label="Do catálogo ao orçamento" data-pv-enter>
+ <div><p class="pv-cat-kicker">DO CATÁLOGO AO ATELIÊ</p><h3>Já imaginou a sua peça?</h3><p>Separe o tamanho, o acabamento e uma breve descrição da ideia.</p></div>
+ <a class="cta" href="#orcamento">Ir para o orçamento <span aria-hidden="true">↓</span></a>
+</aside>
+
 <section class="pv-quote" id="orcamento" aria-labelledby="pv-quote-title">
- <div class="pv-quote-copy">
+ <div class="pv-quote-copy" data-pv-enter>
   <p class="pv-cat-kicker">CONVERSE COM O ATELIÊ</p>
   <h2 id="pv-quote-title">Entre em contato e <em>peça já seu orçamento</em></h2>
   <p>Quer uma peça parecida com as do catálogo? Este é o primeiro passo para conversar com a equipe sobre sua ideia.</p>
  </div>
- <form class="pv-quote-form" id="pv-quote-form" aria-describedby="pv-quote-note" autocomplete="off">
+ <form data-pv-enter class="pv-quote-form" id="pv-quote-form" aria-describedby="pv-quote-note" autocomplete="off">
   <p class="pv-quote-note" id="pv-quote-note"><strong>Prévia do formulário.</strong> Use dados fictícios. Nada é enviado ou salvo pelo site.</p>
   <label for="pv-quote-name" class="pv-quote-full">Nome<input id="pv-quote-name" type="text" placeholder="Ex.: Ana Teste" maxlength="100" required></label>
   <label for="pv-quote-phone">Número de WhatsApp<input id="pv-quote-phone" type="tel" inputmode="tel" placeholder="(35) 90000-0000" maxlength="26" aria-describedby="pv-quote-phone-help" required><small id="pv-quote-phone-help">Inclua o DDD.</small></label>
@@ -99,7 +105,7 @@
 </section>
 
 <section class="afterquote" id="proximos-passos" aria-labelledby="after-title">
- <div class="after-intro"><span class="tag">DA IDEIA À OFICINA</span><h2 id="after-title">Sua ideia<br><em>tem caminho.</em></h2><p>Veja como uma ideia vira uma peça impressa e pintada à mão. Esta demo não recebe pedidos.</p></div>
+ <div class="after-intro" data-pv-enter><span class="tag">DA IDEIA À OFICINA</span><h2 id="after-title">Sua ideia<br><em>tem caminho.</em></h2><p>Veja como uma ideia vira uma peça impressa e pintada à mão. Esta demo não recebe pedidos.</p></div>
  <div class="after-steps">
   <details open><summary><span class="after-no" aria-hidden="true">01</span><span><b>Entender a peça</b><small>Referência, tamanho e acabamento</small></span></summary><p>A primeira etapa é entender o tamanho, o acabamento e a referência. Um desenho próprio, uma ideia ou uma descrição já servem como ponto de partida.</p></details>
   <details><summary><span class="after-no" aria-hidden="true">02</span><span><b>Testar a paleta</b><small>Rascunho antes da pintura</small></span></summary><p>A oficina pode preparar uma prévia de cor. Ela serve pra comparar ideias, não como foto da peça pronta nem promessa de resultado idêntico.</p></details>

@@ -1,0 +1,25 @@
+/* Refinos da vitrine; sem dependência do giro principal. */
+#catalogo,#orcamento{scroll-margin-top:90px}
+.pv-nav-quote{display:inline-flex;align-items:center;min-height:44px;padding:.5em .8em;border-radius:999px;color:#f3ffc3;text-decoration:none;font-weight:750;background:#dff79015;border:1px solid #dff7905e}
+.pv-nav-quote:hover,.pv-nav-quote:focus-visible{background:#dff7902e}
+.pv-nav-quote:focus-visible,.pv-catalog-bridge a:focus-visible,.pv-cat-card button:focus-visible,.pv-cat-details summary:focus-visible{outline:2px solid #e5ff98;outline-offset:4px}
+.pv-catalog-bridge{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;margin:0;padding:clamp(1.5rem,4vw,3rem) max(6vw,calc((100% - 1180px)/2));background:radial-gradient(ellipse at 83% 75%,#51416c 0%,transparent 62%),linear-gradient(117deg,#221b3a,#2d254a);border-block:1px solid #e3d6ff36}
+.pv-catalog-bridge h3{font-size:clamp(1.5rem,4vw,2.65rem);line-height:1.06;letter-spacing:-.05em;margin:.25rem 0 .55rem;color:#fff9f1}
+.pv-catalog-bridge p{margin:0;color:#e3d9ec}.pv-catalog-bridge .pv-cat-kicker{color:#e5ff9b}.pv-catalog-bridge .cta{gap:.65em;flex-shrink:0;text-decoration:none}
+.pv-cat-card.pv-crest figure img{width:100%;max-width:24rem;height:auto;max-height:clamp(13rem,24vw,18rem);object-fit:contain}
+.pv-cat-card figure figcaption{z-index:1}
+.pv-crest-switch button[aria-pressed=true]{box-shadow:0 0 0 1px #edffc178}
+.pv-quote-form:focus-within{border-color:#d8ed9c}.afterquote details[open] summary b{color:#f2ffc7}
+@media(max-width:650px){.pv-catalog-bridge{align-items:flex-start;flex-direction:column}.pv-catalog-bridge .cta{max-width:100%}#catalogo,#orcamento{scroll-margin-top:72px}}
+@media(max-width:420px){.nav .wordmark{font-size:22px}.nav .pv-nav-catalog{padding:.45rem .65rem;font-size:.78rem}.nav .pv-nav-quote{padding:.45rem .65rem;font-size:.78rem}.nav .wordmark svg{width:22px}.nav{padding-inline:10px}.nav nav{gap:4px}}
+@media(prefers-reduced-motion:no-preference){
+  [data-pv-enter].pv-entered,.pv-cat-card.pv-entered>figure{animation:pv-reveal .52s cubic-bezier(.18,.7,.23,1) both;animation-delay:var(--pv-stagger,0ms)}
+  @keyframes pv-reveal{from{opacity:.62;translate:0 13px}to{opacity:1;translate:0 0}}
+  .pv-cat-card,.pv-quote-form,.pv-nav-quote{transition:border-color .22s ease,background .22s ease}
+  @media(hover:hover) and (pointer:fine){
+    .pv-cat-card figure img{transition:scale .3s cubic-bezier(.2,.7,.2,1)}
+    .pv-cat-card:hover,.pv-cat-card:focus-within{border-color:#d4c8ef}
+    .pv-cat-card:hover figure img{scale:1.035}
+  }
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
