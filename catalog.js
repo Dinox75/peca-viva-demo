@@ -17,6 +17,9 @@
   });
   function setFinish(ctl) {
     catalog.dataset.finish = ctl.dataset.pvFinish;
+    for(const img of catalog.querySelectorAll('[data-pv-raw-src]')){
+      img.src = ctl.dataset.pvFinish === 'raw' ? img.dataset.pvRawSrc : img.dataset.pvPaintedSrc;
+    }
     for(const b of finishes) b.setAttribute('aria-pressed', String(b === ctl));
   }
   setFinish(finishes[1]);

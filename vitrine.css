@@ -158,3 +158,6 @@ footer{background:#14132a}
 .pv-story-track::before{display:block;content:"";height:100%;width:100%;background:linear-gradient(90deg,var(--coral),var(--lime));transform-origin:left;transform:scaleX(var(--story-progress,0))}
 .pv-catalog,.quote{scroll-margin-top:calc(var(--nav-height,74px) + 10px)}
 @media(max-width:700px){.pv-sound{min-width:44px;padding:0 8px}.pv-sound span{display:none}.nav nav{gap:6px}}
+
+/* Ruiva Solar: a primeira imagem já usa material de PLA cinza. */
+.figure .base[src$="solar-pla.webp"]{filter:none}

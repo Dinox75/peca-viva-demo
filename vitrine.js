@@ -22,7 +22,7 @@ function prepareTurntable(){
  const source = document.currentScript?.src || new URL('vitrine.js', document.baseURI);
  Promise.all(Array.from({length:3},(_,i)=>{
   const image=new Image();
-  image.src=new URL('turntable-'+i+'.webp',source);
+  image.src=new URL('solar-giro-'+i+'.webp',source);
   return image.decode().then(()=>image);
  })).then(images=>{sheets=images;syncTurntable()}).catch(()=>{loading=false});
 }
