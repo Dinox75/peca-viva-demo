@@ -34,3 +34,10 @@
 .pv-assembly-tools button:disabled{opacity:.55;cursor:default}.pv-assembly-tools output{font-size:.88rem;color:#dfd2fa}
 .pv-assembly-downloads a{color:#eaff97;font-weight:750;text-underline-offset:3px;margin-right:.65rem}
 @media(max-width:670px){.pv-assembly-grid{grid-template-columns:1fr}.pv-assembly-visual{min-height:auto}.pv-assembly summary span{display:block;margin:0 0 0 1.15em}}
+
+.pv-cat-card.pv-crest figure{aspect-ratio:1.18;background:radial-gradient(ellipse at 50% 44%,#535269,#242738 76%);overflow:hidden}
+.pv-cat-card.pv-crest figure img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 9px 8px #060813bf)}
+.pv-crest-switch{margin-top:1rem;display:flex;gap:.4rem;flex-wrap:wrap}
+.pv-crest-switch button{min-height:44px}
+.pv-crest-credits{margin-top:1.1rem;color:#cfd3dc}
+.pv-crest-credits summary{cursor:pointer;font-weight:700}.pv-crest-credits a{color:#ebff93;text-underline-offset:3px}

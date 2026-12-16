@@ -13,7 +13,7 @@ function fetchSheet(index){
  if(index<0||index>Math.floor(lastFrame/framesPerSheet)||sheets.has(index))return;
  const img=new Image(), entry={img,ready:false};
  sheets.set(index,entry);
- img.src=new URL('solar-hd-giro-'+index+'.webp',source);
+ img.src=new URL('solar-hd-giro-'+index+'.webp?v=mao2',source);
  img.decode().then(()=>{
   if(sheets.get(index)!==entry)return;
   entry.ready=true;
