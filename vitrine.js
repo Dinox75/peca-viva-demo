@@ -5,34 +5,55 @@ const preference=matchMedia('(prefers-reduced-motion: reduce)');
 let p=0, navHeight=0, tick=0, lastTime=0, moving=false;
 const turntable = document.querySelector('.turntable');
 const ctx = turntable?.getContext('2d');
-let sheets, shownFrame=-1, loading=false;
-function drawTurntable(value){
- if(!sheets||preference.matches)return;
- const frame=Math.round(value*72);
- if(frame===shownFrame)return;
- const tile=frame%25;
- ctx.clearRect(0,0,288,336);
- ctx.drawImage(sheets[Math.floor(frame/25)],tile%5*288,Math.floor(tile/5)*336,288,336,0,0,288,336);
- turntable.dataset.angle=(frame*5).toString();
- shownFrame=frame;
+const frameWidth=576, frameHeight=672, framesPerSheet=9, lastFrame=72;
+const sheets=new Map();
+const source=document.currentScript?.src||new URL('vitrine.js',document.baseURI);
+let activeStory=typeof IntersectionObserver==='undefined', shownFrame=-1;
+function fetchSheet(index){
+ if(index<0||index>Math.floor(lastFrame/framesPerSheet)||sheets.has(index))return;
+ const img=new Image(), entry={img,ready:false};
+ sheets.set(index,entry);
+ img.src=new URL('solar-hd-giro-'+index+'.webp',source);
+ img.decode().then(()=>{
+  if(sheets.get(index)!==entry)return;
+  entry.ready=true;
+  drawTurntable(p);
+ }).catch(()=>{if(sheets.get(index)===entry)entry.failed=true});
 }
-function prepareTurntable(){
- if(!ctx||loading||preference.matches)return;
- loading=true;
- const source = document.currentScript?.src || new URL('vitrine.js', document.baseURI);
- Promise.all(Array.from({length:3},(_,i)=>{
-  const image=new Image();
-  image.src=new URL('solar-giro-'+i+'.webp',source);
-  return image.decode().then(()=>image);
- })).then(images=>{sheets=images;syncTurntable()}).catch(()=>{loading=false});
+function drawTurntable(value){
+ if(!ctx||!activeStory||preference.matches)return;
+ const frame=Math.round(value*lastFrame), sheet=Math.floor(frame/framesPerSheet);
+ for(const index of sheets.keys()) if(Math.abs(index-sheet)>1)sheets.delete(index);
+ fetchSheet(sheet);
+ if(frame%framesPerSheet>=5)fetchSheet(sheet+1);
+ if(frame%framesPerSheet<=3)fetchSheet(sheet-1);
+ const entry=sheets.get(sheet);
+ if(!entry?.ready){if(entry?.failed)hideTurntable();return}
+ if(frame!==shownFrame){
+  const tile=frame%framesPerSheet;
+  ctx.clearRect(0,0,frameWidth,frameHeight);
+  ctx.drawImage(entry.img,tile%3*frameWidth,Math.floor(tile/3)*frameHeight,frameWidth,frameHeight,0,0,frameWidth,frameHeight);
+  turntable.dataset.angle=String(frame*5);
+  shownFrame=frame;
+ }
+ turntable.hidden=false;
+ turntable.parentElement.dataset.turntable='true';
+}
+function hideTurntable(){
+ if(!turntable)return;
+ turntable.hidden=true;
+ turntable.parentElement.dataset.turntable='false';
 }
 function syncTurntable(){
- if(!ctx)return;
- if(!sheets&&!preference.matches)prepareTurntable();
- const visible=!!sheets&&!preference.matches;
- turntable.hidden=!visible;
- turntable.parentElement.dataset.turntable=String(visible);
- if(visible)drawTurntable(p);
+ if(preference.matches)hideTurntable();
+ else drawTurntable(p);
+}
+if(!activeStory){
+ const observer=new IntersectionObserver(([entry])=>{
+  activeStory=entry.isIntersecting;
+  if(activeStory)syncTurntable();
+ },{rootMargin:'300px'});
+ observer.observe(story);
 }
 const clamp=n=>Math.max(0,Math.min(1,n));
 const ease=(x,a,b)=>{const n=clamp((x-a)/(b-a));return n*n*(3-2*n)};
