@@ -23,3 +23,5 @@
   }
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media(max-width:370px){.nav{gap:6px}.nav .wordmark{font-size:20px;gap:2px}.nav .wordmark svg{display:none}}
