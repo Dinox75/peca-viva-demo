@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Peça Viva • Demo de colecionáveis 3D</title><meta name="description" content="Descubra como uma figura impressa em 3D ganha cor e vira uma peça de coleção."><link rel="stylesheet" href="./vitrine.css?v=solar-hd1"><script src="./vitrine.js?v=solar-mao2" defer></script>
 <link rel="stylesheet" href="./catalog.css?v=brasoes4"><script src="./catalog.js?v=brasoes4" defer></script><script src="./sound.js?v=8" defer></script><script src="./horizonte.js?v=9" defer></script>
-<link rel="stylesheet" href="./orcamento.css?v=1"><script src="./orcamento.js?v=1" defer></script>
+<link rel="stylesheet" href="./orcamento.css?v=2"><script src="./orcamento.js?v=2" defer></script>
 <header class="nav"><a class="wordmark mini-mark" href="./" aria-label="Peça Viva, início"><svg aria-hidden="true" viewBox="0 0 44 40"><path d="M2 29l20 9 20-9M2 22l20 9 20-9M2 14l20-10 20 10-20 9z"/></svg>Peça<span>Viva</span><i>.</i></a><nav aria-label="Navegação"><button type="button" class="pv-sound" id="pv-sound" aria-label="Som ambiente" aria-pressed="false" title="Ligar ou pausar som ambiente"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="silent" d="m16 9 5 6m0-6-5 6"/><path class="wave" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg><span>Som</span></button><span role="status" class="pv-sound-status" id="pv-sound-status"></span><a class="cta secondary" href="#catalogo">Catálogo</a></nav></header>
 <audio id="pv-ambient" preload="none" loop src="./atelier-ambient.mp3"></audio>
 <main>
@@ -91,6 +91,9 @@
   <label for="pv-quote-name" class="pv-quote-full">Nome<input id="pv-quote-name" type="text" placeholder="Ex.: Ana Teste" maxlength="100" required></label>
   <label for="pv-quote-phone">Número de WhatsApp<input id="pv-quote-phone" type="tel" inputmode="tel" placeholder="(35) 90000-0000" maxlength="26" aria-describedby="pv-quote-phone-help" required><small id="pv-quote-phone-help">Inclua o DDD.</small></label>
   <label for="pv-quote-email">E-mail<input id="pv-quote-email" type="email" inputmode="email" placeholder="ana@exemplo.com" maxlength="160" spellcheck="false" required></label>
+  <label for="pv-quote-size">Tamanho aproximado (cm)<input id="pv-quote-size" type="number" min="0.1" step="any" inputmode="decimal" placeholder="Ex.: 15" aria-describedby="pv-quote-size-help" required><small id="pv-quote-size-help">Use a maior medida da peça.</small></label>
+  <label for="pv-quote-finish">Acabamento<select id="pv-quote-finish" required><option value="" selected disabled>Selecione</option><option value="painted">Com cor (pintada à mão)</option><option value="raw">Sem pintura (PLA cru)</option></select></label>
+  <label for="pv-quote-description" class="pv-quote-full">Breve descrição da peça<textarea id="pv-quote-description" rows="3" maxlength="400" placeholder="Ex.: um busto com base redonda e jaqueta vermelha" required></textarea></label>
   <div class="pv-quote-full pv-quote-actions"><button class="cta" type="submit" id="pv-quote-submit" disabled>Testar pedido de orçamento</button><p class="pv-quote-status" id="pv-quote-status" role="status" aria-live="polite"></p></div>
  </form>
 </section>
