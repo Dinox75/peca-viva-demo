@@ -1,0 +1,11 @@
+.pv-quote{scroll-margin-top:86px;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,5vw,76px);align-items:center;padding:clamp(34px,6vw,86px) max(5vw,calc((100% - 1180px)/2));background:radial-gradient(ellipse at 12% 60%,#342945 0%,#201c34 52%,#181626 100%);color:#fff8f1;border-block:1px solid #ffffff23}
+.pv-quote-copy h2{font-size:clamp(2.25rem,4.5vw,4.75rem);letter-spacing:-.07em;line-height:1;margin:.25em 0 .35em;max-width:15ch}
+.pv-quote-copy h2 em{color:#e6fa95;font-style:normal}.pv-quote-copy>p:last-child{color:#ded8e9;max-width:44ch;margin:0}
+.pv-quote-form{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;padding:clamp(1rem,3vw,1.85rem);background:#191728;border:1px solid #666078;border-radius:22px;box-shadow:0 16px 35px #100a184f;max-width:none;min-width:0}
+.pv-quote-form label{display:flex;flex-direction:column;gap:.45rem;min-width:0;font-size:.95rem}
+.pv-quote-form input{width:100%;min-width:0;min-height:46px;border:1px solid #79728b;background:#242037;border-radius:10px;color:#fff8f1;padding:.6rem .8rem;font:inherit;font-size:1rem}
+.pv-quote-form small,.pv-quote-form input::placeholder{color:#d0c7dc}.pv-quote-form input:focus-visible,.pv-quote-form button:focus-visible{outline:3px solid #e6fa95;outline-offset:2px}
+.pv-quote-note{grid-column:1/-1;color:#dfd5eb;background:#2c263e;border-radius:10px;padding:.65rem .8rem;margin:0;font-size:.85rem}.pv-quote-full{grid-column:1/-1}
+.pv-quote-actions .cta{max-width:100%;white-space:normal;text-align:center;justify-content:center;cursor:pointer}.pv-quote-actions .cta:disabled{opacity:.6;cursor:default}.pv-quote-status{font-size:.9rem;margin:.65rem 0 0;color:#e6fa95}.pv-quote-status:empty{display:none}
+@media(max-width:830px){.pv-quote{grid-template-columns:1fr}.pv-quote-copy h2{max-width:18ch}}
+@media(max-width:540px){.pv-quote-form{grid-template-columns:1fr}.pv-quote-actions .cta{width:100%}}
