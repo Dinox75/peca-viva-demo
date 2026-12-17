@@ -1,120 +1,102 @@
-<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Peça Viva • Demo de colecionáveis 3D</title><meta name="description" content="Descubra como uma figura impressa em 3D ganha cor e vira uma peça de coleção."><link rel="stylesheet" href="./vitrine.css?v=solar-hd1"><script src="./vitrine.js?v=solar-mao2" defer></script>
-<link rel="stylesheet" href="./catalog.css?v=brasoes4"><script src="./catalog.js?v=brasoes4" defer></script><script src="./sound.js?v=8" defer></script><script src="./horizonte.js?v=9" defer></script>
-<link rel="stylesheet" href="./orcamento.css?v=2"><script src="./orcamento.js?v=2" defer></script>
-<link rel="stylesheet" href="./refino.css?v=1"><script src="./refino.js?v=1" defer></script>
-<header class="nav"><a class="wordmark mini-mark" href="./" aria-label="Peça Viva, início"><svg aria-hidden="true" viewBox="0 0 44 40"><path d="M2 29l20 9 20-9M2 22l20 9 20-9M2 14l20-10 20 10-20 9z"/></svg>Peça<span>Viva</span><i>.</i></a><nav aria-label="Navegação"><button type="button" class="pv-sound" id="pv-sound" aria-label="Som ambiente" aria-pressed="false" title="Ligar ou pausar som ambiente"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="silent" d="m16 9 5 6m0-6-5 6"/><path class="wave" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg><span>Som</span></button><span role="status" class="pv-sound-status" id="pv-sound-status"></span><a class="cta secondary pv-nav-catalog" href="#catalogo">Catálogo</a><a class="pv-nav-quote" href="#orcamento">Orçamento</a></nav></header>
-<audio id="pv-ambient" preload="none" loop src="./atelier-ambient.mp3"></audio>
-<main>
-<section class="lead" aria-labelledby="lead-title">
- <div class="lead-copy">
-   <span class="lead-tag"><i aria-hidden="true"></i> ATELIÊ DE IMPRESSÃO 3D</span>
-   <h1 class="lead-title" id="lead-title" aria-label="Peça Viva"><span class="logo-peca" data-sheen="Peça" aria-hidden="true">Peça</span><span class="logo-viva" data-sheen="Viva." aria-hidden="true">Viva<small>.</small></span></h1>
-   <p>Impressão 3D, cor e acabamento à mão. Descubra como uma ideia ganha forma, camada por camada.</p>
-   <a class="cta" href="#transformacao">Ver a transformação</a> <a class="cta secondary" href="#catalogo">Ver catálogo</a> <a class="cta secondary" href="./bancada/">Testar Bancada 3D</a>
- </div>
- <figure class="lead-art">
-   <img src="./hero-trio-v4.webp" alt="Três modelos conceituais de action figures: uma figura cinza inclinada, uma figura pintada em pé e um brinquedo inclinado" fetchpriority="high">
- </figure>
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore a Peça Viva, ateliê de impressão 3D e pintura à mão. Três mascotes apresentam decoração, action figures e brinquedos.">
+<meta name="theme-color" content="#160f26"><title>Peça Viva | Impressão 3D e pintura à mão</title>
+<link rel="stylesheet" href="./vitrine.css?v=movimento1"><script src="./assets/vendor/gsap.min.js" defer></script><script src="./assets/vendor/ScrollTrigger.min.js" defer></script><script src="./vitrine.js?v=final4" defer></script><script src="./movimento.js?v=2" defer></script>
+<link rel="stylesheet" href="./refino.css?v=7"><script src="./assets/vendor/Flip.min.js" defer></script><script src="./assets/vendor/TextPlugin.min.js" defer></script><script src="./refino.js?v=7" defer></script>
+</head><body>
+<a class="skip" href="#inicio">Pular para o conteúdo</a>
+<header class="shell top" id="topo"><a class="brand official-mark" href="#inicio"><img src="./assets/marca.webp" alt="Peça Viva" width="110" height="86"></a>
+<nav aria-label="Principal"><details class="nav-worlds"><summary>Explorar</summary><div class="nav-panel"><a href="#mundos">Os três mundos</a><a href="#ruiva-solar">Ruiva Solar em 360°</a><a href="#processo">Como é feito</a></div></details><details class="nav-worlds"><summary>Mais</summary><div class="nav-panel"><a href="#sobre">Sobre a Peça Viva</a><a href="#detalhes">Detalhes e dúvidas</a></div></details><a href="#orcamento" class="pill small">Simular orçamento</a></nav></header>
+<main id="inicio">
+<section class="hero shell" aria-labelledby="hero-title">
+<div class="hero-copy"><p class="eyebrow">ATELIÊ DE IMPRESSÃO 3D</p><h1 id="hero-title" class="wordmark"><img src="./assets/marca.webp" alt="Peça Viva" width="770" height="602" fetchpriority="high"></h1><p class="lede">Ideias que ganham forma, <strong>camada por camada.</strong></p><p class="intro">Da impressão à pintura à mão. Escolha um dos nossos mascotes e descubra o que dá pra criar.</p><a class="pill" href="#mundos">Escolher meu mundo</a> <a class="intro-link" href="#ruiva-solar">Ver Ruiva Solar em 360°</a></div>
+<div class="hero-scene" aria-label="O trio de mascotes">
+<div class="orbital" aria-hidden="true"></div><div class="orbit orbit2" aria-hidden="true"></div><div class="orbit orbit3" aria-hidden="true"></div>
+<a class="hero-toy astro" href="#decoracao" data-world="decoracao" aria-label="Astronauta: peças e decoração"><img src="./assets/astro.webp" width="800" height="895" alt="" fetchpriority="high"><span>Astronauta</span></a>
+<a class="hero-toy advent" href="#colecionaveis" data-world="colecionaveis" aria-label="Aventureiro: action figures e colecionáveis"><img src="./assets/aventureiro.webp" width="475" height="900" alt="" fetchpriority="high"><span>Aventureiro</span></a>
+<a class="hero-toy frog" href="#kids" data-world="kids" aria-label="Sapo: brinquedos e linha kids"><img src="./assets/sapo.webp" width="800" height="815" alt="" fetchpriority="high"><span>Sapo</span></a>
+</div>
+<div class="hero-foot"><span>PLA CRU <i></i> PINTURA À MÃO</span><span>TRÊS PERSONAGENS, TRÊS MUNDOS</span></div>
 </section>
-<section class="story" id="transformacao" aria-label="Da impressão à pintura">
-<div class="canvas"><div class="pv-story-track" aria-hidden="true"></div><div class="back" aria-hidden="true"><div></div><div></div><div></div></div>
-<div class="frame">
-<div class="copy one"><span class="tag">ATELIÊ DE COLECIONÁVEIS</span><h1>Da primeira<br>camada à<br><em>peça viva.</em></h1><p>Impressão 3D e pintura à mão pra dar forma à sua próxima peça de coleção.</p><a class="cta" href="#catalogo">Ver os conceitos</a></div>
-<div class="copy two"><span class="tag">PINTURA À MÃO</span><h2>É aqui que<br>a peça <em>ganha cor.</em></h2><p>O cobre aparece nas mechas, o verde-petróleo nas dobras da calça e o dourado no sol da base. É a mesma figura, agora com cor.</p></div>
-<div class="copy three"><span class="tag">ESTUDO DE PERSONAGEM</span><h2>Ruiva<br><em>Solar.</em></h2><p>Da arte de referência à figura colecionável. Conheça o conceito que abre a Peça Viva.</p><a class="cta" href="#catalogo">Ver os conceitos</a></div>
-<div class="figure"><canvas class="turntable" width="576" height="672" role="img" aria-label="Ruiva Solar em 360 graus, do PLA cinza ao acabamento colorido" hidden></canvas><img class="base" src="./solar-hd-pla.webp?v=mao2" width="576" height="672" alt="Ruiva Solar de corpo inteiro, com as duas mãos fazendo sinal de paz"><img class="paint" src="./solar-hd-pintada.webp?v=mao2" width="576" height="672" alt=""></div>
-<figure class="art"><img src="./solar-hd-referencia.webp" width="720" height="960" alt="Arte de referência da Ruiva Solar, com cabelo cobre e fones"><figcaption>Arte de referência</figcaption></figure>
-<div class="scroll-direction" aria-hidden="true"><span>↓</span> Role para ver a peça ganhar vida</div><div class="controls" aria-label="Cenas da transformação"><div class="scene-buttons"><button type="button" data-scene="0" aria-pressed="true">PLA cru</button><button type="button" data-scene="1" aria-pressed="false">Pintura</button><button type="button" data-scene="2" aria-pressed="false">Peça final</button></div></div></div></div>
+<section class="worlds shell" id="mundos" aria-labelledby="world-title">
+<header class="section-head"><p class="eyebrow">CONHEÇA O TRIO</p><h2 id="world-title">Qual é a sua próxima peça?</h2><p>Entre por uma categoria. Dá pra trocar de mundo sem sair da vitrine.</p></header>
+<nav class="cards" aria-label="Categorias">
+<a class="portal a" href="#decoracao" data-world="decoracao"><img src="./assets/astro.webp" alt="" loading="lazy"><span><small>Astronauta</small><strong>Peças e decoração</strong></span></a>
+<a class="portal b" href="#colecionaveis" data-world="colecionaveis"><img src="./assets/aventureiro.webp" alt="" loading="lazy"><span><small>Aventureiro</small><strong>Action figures</strong></span></a>
+<a class="portal c" href="#kids" data-world="kids"><img src="./assets/sapo.webp" alt="" loading="lazy"><span><small>Sapo</small><strong>Brinquedos e kids</strong></span></a>
+</nav>
+<div class="chapters" id="mundo-atual">
+<section class="chapter sky" id="decoracao" tabindex="-1" aria-labelledby="title-astro">
+<div class="scene-copy"><p class="eyebrow">COM A ASTRONAUTA</p><h3 id="title-astro">Uma peça que muda o seu canto.</h3><p>Explore decorações de parede, peças de bancada e acessórios personalizados. A mesma ideia pode nascer como um objeto pequeno ou virar um painel em módulos.</p><a class="pill small" href="#orcamento" data-quote="Brasão Horizonte">Simular orçamento de decoração</a><a class="intro-link" href="#galeria">Ver galeria de decoração</a></div>
+<div class="scene-art category-scene"><img src="./assets/worlds/decor.webp" width="506" height="1024" alt="Astronauta em outra pose, apresentando um brasão em meio a vasos e decoração" loading="lazy"></div>
+<section class="decor-gallery" id="galeria" aria-labelledby="galeria-title">
+<header><div><p class="eyebrow">GALERIA DE DECORAÇÃO</p><h4 id="galeria-title">Da bancada à parede.</h4></div><p>Deslize para explorar. Toque num quadro e veja como ele pode ficar na sua casa.</p></header>
+<div class="decor-window"><ul class="decor-track"><li class="decor-slide"><button type="button" class="decor-card" data-decor="horizonte" aria-label="Ampliar brasão Horizonte"><img src="./assets/decor/horizonte-vitrine.webp" alt="" width="186" height="185" loading="lazy"><i aria-hidden="true">+</i></button></li><li class="decor-slide"><button type="button" class="decor-card" data-decor="vasco" aria-label="Ampliar brasão Vasco"><img src="./assets/relevos/vasco-vitrine.webp" alt="" width="530" height="530" loading="lazy"><i aria-hidden="true">+</i></button></li><li class="decor-slide"><button type="button" class="decor-card" data-decor="corinthians" aria-label="Ampliar brasão Corinthians"><img src="./assets/relevos/corinthians-vitrine.webp" alt="" width="530" height="530" loading="lazy"><i aria-hidden="true">+</i></button></li><li class="decor-slide"><button type="button" class="decor-card" data-decor="sao-paulo" aria-label="Ampliar brasão São Paulo"><img src="./assets/relevos/sao-paulo-vitrine.webp" alt="" width="530" height="530" loading="lazy"><i aria-hidden="true">+</i></button></li><li class="decor-slide"><button type="button" class="decor-card" data-decor="palmeiras" aria-label="Ampliar brasão Palmeiras"><img src="./assets/relevos/palmeiras-vitrine.webp" alt="" width="530" height="530" loading="lazy"><i aria-hidden="true">+</i></button></li></ul></div>
+<div class="decor-controls"><button type="button" data-decor-step="-1" aria-label="Quadro anterior">‹</button><p aria-live="polite" class="decor-count">1 de 5</p><button type="button" data-decor-step="1" aria-label="Próximo quadro">›</button></div>
+
+<p class="decor-foot">Prévias digitais. Os escudos de clubes são estudos visuais, sem vínculo oficial e não disponíveis para encomenda nesta prévia.</p>
 </section>
-<section class="pv-catalog" id="catalogo" aria-labelledby="pv-catalog-title">
-  <header><p class="pv-cat-kicker">COLEÇÃO EM DESENVOLVIMENTO</p><h2 id="pv-catalog-title">Ideias para <em>ganhar forma.</em></h2><p>Compare o PLA cru com uma proposta de cor. São estudos visuais, não fotografias de peças prontas.</p></header>
-  <div class="pv-cat-toolbar">
-    <div class="pv-cat-picker" role="group" aria-label="Categoria"><button type="button" data-pv-category="all" aria-pressed="true">Todos</button><button type="button" data-pv-category="figura" aria-pressed="false">Action figures</button><button type="button" data-pv-category="brinquedo" aria-pressed="false">Brinquedos</button><button type="button" data-pv-category="parede" aria-pressed="false">Parede</button></div>
-    <div class="pv-cat-picker" role="group" aria-label="Visualização de acabamento"><button type="button" data-pv-finish="raw" aria-pressed="false">PLA cru</button><button type="button" data-pv-finish="painted" aria-pressed="true">Pintados</button></div>
-  </div>
-  <p class="pv-cat-sr" role="status" aria-live="polite"></p>
-  <div class="pv-cat-grid">
-    <article class="pv-cat-card" data-pv-kind="figura" data-pv-model="Ruiva Solar" data-pv-size="15 a 20 cm">
-      <figure><img src="./solar-hd-pintada.webp?v=mao2" data-pv-raw-src="./solar-hd-pla.webp?v=mao2" data-pv-painted-src="./solar-hd-pintada.webp?v=mao2" loading="lazy" decoding="async" width="300" height="260" alt="Estudo em 3D da Ruiva Solar, com fones, pose dupla de paz e pedestal com sol"><figcaption>Render conceitual</figcaption></figure>
-      <div class="pv-cat-copy"><p class="pv-cat-kicker">01 / FIGURA</p><h3>Ruiva Solar</h3><p>Cabelo cobre, jaqueta clara, fones e dois sinais de paz. Compare a mesma peça sem pintura e com a proposta de cor.</p><small>Faixa sugerida: 15 a 20 cm.</small></div>
-    </article>
-    <article class="pv-cat-card" data-pv-kind="brinquedo" data-pv-model="Axolote Pingo" data-pv-size="Até 15 cm">
-      <figure><img src="./catalog-axolote.svg" loading="lazy" decoding="async" width="300" height="260" alt="Ilustração de axolote sorridente com corpo segmentado e brânquias em forma de pétalas"><figcaption>Ilustração 2D</figcaption></figure>
-      <div class="pv-cat-copy"><p class="pv-cat-kicker">02 / BRINQUEDO</p><h3>Axolote Pingo</h3><p>Um bichinho de mesa com cauda articulada. A articulação ainda precisa passar pelo teste físico.</p><small>Faixa sugerida: até 15 cm.</small></div>
-    </article>
-    <article class="pv-cat-card" data-pv-kind="parede" data-pv-model="Brasão Horizonte" data-pv-size="Acima de 20 cm">
-      <figure><img src="./catalog-brasao.svg" loading="lazy" decoding="async" width="300" height="260" alt="Ilustração de brasão original com montanhas e sol, separado em quatro módulos"><figcaption>Ilustração 2D</figcaption></figure>
-      <div class="pv-cat-copy"><p class="pv-cat-kicker">03 / PAREDE</p><h3>Brasão Horizonte</h3><p>Emblema autoral com módulos impressos em separado e montados em um painel de parede.</p><small>216 × 232 mm montado. Protótipo, impressão física pendente.</small><a class="pv-cat-quote" href="#brasao-demonstracao">Ver como as partes se encaixam</a></div>
-    </article>
-    <article class="pv-cat-card pv-crest" data-pv-kind="parede" data-pv-crest="Vasco da Gama" data-pv-crest-current="assembled"><figure><img src="./brasoes/vasco-pintado.webp" data-pv-raw-src="./brasoes/vasco-cru.webp" data-pv-painted-src="./brasoes/vasco-pintado.webp" data-pv-split-raw="./brasoes/vasco-quatro-cru.webp" data-pv-split-painted="./brasoes/vasco-quatro-pintado.webp" loading="lazy" decoding="async" width="480" height="480" alt="Brasão Vasco da Gama montado"><figcaption data-pv-crest-caption>Render • montado</figcaption></figure><div class="pv-cat-copy"><p class="pv-cat-kicker">04 / PAREDE</p><h3>Vasco da Gama</h3><p>Estudo em relevo para parede. Compare a peça inteira com o corte em quatro quadrantes.</p><small>125,9 × 157,7 × 4,8 mm montado.</small><div class="pv-cat-picker pv-crest-switch" role="group" aria-label="Montagem do brasão Vasco da Gama"><button type="button" data-pv-crest-view="assembled" aria-pressed="true">Montado</button><button type="button" data-pv-crest-view="four" aria-pressed="false">Em 4 partes</button></div></div></article>
-    <article class="pv-cat-card pv-crest" data-pv-kind="parede" data-pv-crest="Corinthians" data-pv-crest-current="assembled"><figure><img src="./brasoes/corinthians-pintado.webp" data-pv-raw-src="./brasoes/corinthians-cru.webp" data-pv-painted-src="./brasoes/corinthians-pintado.webp" data-pv-split-raw="./brasoes/corinthians-quatro-cru.webp?v=corte2" data-pv-split-painted="./brasoes/corinthians-quatro-pintado.webp?v=corte2" loading="lazy" decoding="async" width="480" height="480" alt="Brasão Corinthians montado"><figcaption data-pv-crest-caption>Render • montado</figcaption></figure><div class="pv-cat-copy"><p class="pv-cat-kicker">05 / PAREDE</p><h3>Corinthians</h3><p>Estudo em relevo para parede. Compare a peça inteira com o corte em quatro quadrantes.</p><small>126,5 × 157,4 × 4,8 mm montado.</small><div class="pv-cat-picker pv-crest-switch" role="group" aria-label="Montagem do brasão Corinthians"><button type="button" data-pv-crest-view="assembled" aria-pressed="true">Montado</button><button type="button" data-pv-crest-view="four" aria-pressed="false">Em 4 partes</button></div></div></article>
-    <article class="pv-cat-card pv-crest" data-pv-kind="parede" data-pv-crest="São Paulo" data-pv-crest-current="assembled"><figure><img src="./brasoes/sao-paulo-pintado.webp" data-pv-raw-src="./brasoes/sao-paulo-cru.webp" data-pv-painted-src="./brasoes/sao-paulo-pintado.webp" data-pv-split-raw="./brasoes/sao-paulo-quatro-cru.webp" data-pv-split-painted="./brasoes/sao-paulo-quatro-pintado.webp" loading="lazy" decoding="async" width="480" height="480" alt="Brasão São Paulo montado"><figcaption data-pv-crest-caption>Render • montado</figcaption></figure><div class="pv-cat-copy"><p class="pv-cat-kicker">06 / PAREDE</p><h3>São Paulo</h3><p>Estudo em relevo para parede. Compare a peça inteira com o corte em quatro quadrantes.</p><small>157,4 × 157,7 × 4,8 mm montado.</small><div class="pv-cat-picker pv-crest-switch" role="group" aria-label="Montagem do brasão São Paulo"><button type="button" data-pv-crest-view="assembled" aria-pressed="true">Montado</button><button type="button" data-pv-crest-view="four" aria-pressed="false">Em 4 partes</button></div></div></article>
-    <article class="pv-cat-card pv-crest" data-pv-kind="parede" data-pv-crest="Palmeiras" data-pv-crest-current="assembled"><figure><img src="./brasoes/palmeiras-pintado.webp" data-pv-raw-src="./brasoes/palmeiras-cru.webp" data-pv-painted-src="./brasoes/palmeiras-pintado.webp" data-pv-split-raw="./brasoes/palmeiras-quatro-cru.webp" data-pv-split-painted="./brasoes/palmeiras-quatro-pintado.webp" loading="lazy" decoding="async" width="480" height="480" alt="Brasão Palmeiras montado"><figcaption data-pv-crest-caption>Render • montado</figcaption></figure><div class="pv-cat-copy"><p class="pv-cat-kicker">07 / PAREDE</p><h3>Palmeiras</h3><p>Estudo em relevo para parede. Compare a peça inteira com o corte em quatro quadrantes.</p><small>157,7 × 157,7 × 4,4 mm montado.</small><div class="pv-cat-picker pv-crest-switch" role="group" aria-label="Montagem do brasão Palmeiras"><button type="button" data-pv-crest-view="assembled" aria-pressed="true">Montado</button><button type="button" data-pv-crest-view="four" aria-pressed="false">Em 4 partes</button></div></div></article>
-  </div>
-  <details class="pv-crest-credits"><summary>Sobre os brasões de clubes</summary><p>Maquetes digitais não oficiais, sem venda ou encomenda. A impressão, as emendas e a fixação na parede ainda precisam de teste físico.</p><p>Referências visuais: <a href="https://commons.wikimedia.org/wiki/File:Vasco_oficial.png">Vasco</a> · <a href="https://commons.wikimedia.org/wiki/File:Official_Logo_of_Sport_Club_Corinthians_Paulista_crest_2026.png">Corinthians</a> · <a href="https://commons.wikimedia.org/wiki/File:Logo_of_S%C3%A3o_Paulo_Futebol_Clube_(without_the_stars).svg">São Paulo</a> · <a href="https://commons.wikimedia.org/wiki/File:Palmeiras_logo.svg">Palmeiras</a>.</p></details>
-  <details class="pv-assembly" id="brasao-demonstracao">
-    <summary>Brasão Horizonte <span>Ver montagem em quatro partes</span></summary>
-    <div class="pv-assembly-grid">
-      <div class="pv-assembly-visual">
-        <picture><img src="./horizonte-montagem.webp" loading="lazy" decoding="async" width="304" height="260" alt="Prévia dos quatro módulos coloridos do Brasão Horizonte separados"></picture>
-        <canvas width="304" height="260" role="img" aria-label="Montagem do brasão simulado com base nos quatro arquivos de impressão" hidden></canvas>
-      </div>
-      <div class="pv-assembly-copy">
-        <h3>Quatro partes, um painel.</h3>
-        <p>Separe e aproxime os módulos. A prévia mostra as malhas do modelo, não apenas uma ilustração. As cores são referência de pintura manual.</p>
-        <div class="pv-assembly-tools" role="group" aria-label="Acabamento do brasão">
-          <button type="button" data-hz-control data-hz-paint="cru" aria-pressed="false" disabled>PLA cru</button>
-          <button type="button" data-hz-control data-hz-paint="pintado" aria-pressed="true" disabled>Pintado</button>
-        </div>
-        <label for="hz-range">Separação dos módulos</label><input type="range" id="hz-range" min="0" max="20" value="20" aria-valuetext="Quatro partes separadas" data-hz-control disabled>
-        <div class="pv-assembly-tools" role="group" aria-label="Vistas da montagem">
-          <button type="button" data-hz-control data-hz-target="0" disabled>Montar</button>
-          <button type="button" data-hz-control data-hz-target="20" disabled>Separar</button>
-          <output for="hz-range">Quatro partes separadas</output>
-        </div>
-        
-        <small>Fixação e encaixe físicos ainda não foram validados.</small>
-      </div>
-    </div>
-  </details>
-  <div class="pv-cat-details"><details><summary>Como tamanho e acabamento afetam o prazo?</summary><p>O tempo de impressão depende do arquivo, da quantidade de material e da necessidade de dividir a peça. Depois entram montagem, pintura e secagem. A equipe só confirma o prazo depois de conferir o modelo e a fila, com envio calculado à parte.</p></details><details><summary>Posso pedir um personagem, escudo ou enviar um modelo?</summary><p>Para o teste, use referências próprias ou com autorização. Baixar ou receber um modelo não garante direito de produzir ou vender. Personagens, escudos e outros símbolos de terceiros precisam de verificação de uso antes de uma encomenda.</p></details><details><summary>Modelos 3D para testar</summary><ul><li><a href="https://www.lucky13toys.com/13-series">Dummy 13 v1.0</a>: figura articulada para impressão, criada por Gabriel Rosiak / Lucky 13 Toys. <a href="https://www.lucky13toys.com/license">Licença CC BY 4.0 para o modelo gratuito</a>.</li><li><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar">Toy Car do Khronos</a>: carrinho colorido em GLB, para visualização. Guido Odendahl / Eric Chadwick, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/ToyCar/LICENSE.md">CC0</a>. Não é um arquivo de fabricação.</li></ul></details></div>
 </section>
-
-
-<aside class="pv-catalog-bridge" aria-label="Do catálogo ao orçamento" data-pv-enter>
- <div><p class="pv-cat-kicker">DO CATÁLOGO AO ATELIÊ</p><h3>Já imaginou a sua peça?</h3><p>Separe o tamanho, o acabamento e uma breve descrição da ideia.</p></div>
- <a class="cta" href="#orcamento">Ir para o orçamento <span aria-hidden="true">↓</span></a>
-</aside>
-
-<section class="pv-quote" id="orcamento" aria-labelledby="pv-quote-title">
- <div class="pv-quote-copy" data-pv-enter>
-  <p class="pv-cat-kicker">CONVERSE COM O ATELIÊ</p>
-  <h2 id="pv-quote-title">Entre em contato e <em>peça já seu orçamento</em></h2>
-  <p>Quer uma peça parecida com as do catálogo? Este é o primeiro passo para conversar com a equipe sobre sua ideia.</p>
- </div>
- <form data-pv-enter class="pv-quote-form" id="pv-quote-form" aria-describedby="pv-quote-note" autocomplete="off">
-  <p class="pv-quote-note" id="pv-quote-note"><strong>Prévia do formulário.</strong> Use dados fictícios. Nada é enviado ou salvo pelo site.</p>
-  <label for="pv-quote-name" class="pv-quote-full">Nome<input id="pv-quote-name" type="text" placeholder="Ex.: Ana Teste" maxlength="100" required></label>
-  <label for="pv-quote-phone">Número de WhatsApp<input id="pv-quote-phone" type="tel" inputmode="tel" placeholder="(35) 90000-0000" maxlength="26" aria-describedby="pv-quote-phone-help" required><small id="pv-quote-phone-help">Inclua o DDD.</small></label>
-  <label for="pv-quote-email">E-mail<input id="pv-quote-email" type="email" inputmode="email" placeholder="ana@exemplo.com" maxlength="160" spellcheck="false" required></label>
-  <label for="pv-quote-size">Tamanho aproximado (cm)<input id="pv-quote-size" type="number" min="0.1" step="any" inputmode="decimal" placeholder="Ex.: 15" aria-describedby="pv-quote-size-help" required><small id="pv-quote-size-help">Use a maior medida da peça.</small></label>
-  <label for="pv-quote-finish">Acabamento<select id="pv-quote-finish" required><option value="" selected disabled>Selecione</option><option value="painted">Com cor (pintada à mão)</option><option value="raw">Sem pintura (PLA cru)</option></select></label>
-  <label for="pv-quote-description" class="pv-quote-full">Breve descrição da peça<textarea id="pv-quote-description" rows="3" maxlength="400" placeholder="Ex.: um busto com base redonda e jaqueta vermelha" required></textarea></label>
-  <div class="pv-quote-full pv-quote-actions"><button class="cta" type="submit" id="pv-quote-submit" disabled>Testar pedido de orçamento</button><p class="pv-quote-status" id="pv-quote-status" role="status" aria-live="polite"></p></div>
- </form>
+<section class="chapter ember" id="colecionaveis" tabindex="-1" aria-labelledby="title-advent">
+<div class="scene-copy"><p class="eyebrow">COM O AVENTUREIRO</p><h3 id="title-advent">Da ideia à sua coleção.</h3><p>Veja o que muda quando o PLA vira personagem: pose, textura, acessórios e pintura. O Aventureiro apresenta a coleção e tem uma malha própria para girar em 3D.</p><button class="pill small" type="button" data-spin>Girar Aventureiro em 360°</button></div>
+<div class="scene-art category-scene" id="spin-stage"><img id="spin-poster" src="./assets/worlds/figuras.webp" width="506" height="1024" alt="Aventureiro agachado diante de uma coleção de figuras" loading="lazy"><p class="spin-note" id="spin-note" role="status" hidden></p></div>
+<div class="example"><div class="example-copy"><p class="eyebrow">FIGURA AUTORAL · ACABAMENTO</p><h4>Ruiva Solar</h4><p>Compare o mesmo modelo em PLA cru e com a proposta de acabamento colorido. Arraste o controle para revelar a cor.</p><label class="range-label" for="acabamento">Cor revelada: <output id="valor-cor" for="acabamento">50%</output></label><input type="range" id="acabamento" min="0" max="100" value="50"><a href="#orcamento" class="inline-cta" data-quote="Ruiva Solar">Simular orçamento da Ruiva Solar</a><br><a class="inline-cta" href="#ruiva-solar">Ver a transformação em 360°</a></div>
+<figure class="example-art compare" id="compare"><img src="./assets/solar-hd-pla.webp" alt="Ruiva Solar sem pintura" loading="lazy" width="420" height="420"><img src="./assets/solar-hd-pintada.webp" alt="Ruiva Solar com acabamento colorido" loading="lazy" width="420" height="420"><span aria-hidden="true" class="compare-line"></span></figure></div>
 </section>
-
-<section class="afterquote" id="proximos-passos" aria-labelledby="after-title">
- <div class="after-intro" data-pv-enter><span class="tag">DA IDEIA À OFICINA</span><h2 id="after-title">Sua ideia<br><em>tem caminho.</em></h2><p>Veja como uma ideia vira uma peça impressa e pintada à mão. Esta demo não recebe pedidos.</p></div>
- <div class="after-steps">
-  <details open><summary><span class="after-no" aria-hidden="true">01</span><span><b>Entender a peça</b><small>Referência, tamanho e acabamento</small></span></summary><p>A primeira etapa é entender o tamanho, o acabamento e a referência. Um desenho próprio, uma ideia ou uma descrição já servem como ponto de partida.</p></details>
-  <details><summary><span class="after-no" aria-hidden="true">02</span><span><b>Testar a paleta</b><small>Rascunho antes da pintura</small></span></summary><p>A oficina pode preparar uma prévia de cor. Ela serve pra comparar ideias, não como foto da peça pronta nem promessa de resultado idêntico.</p></details>
-  <details><summary><span class="after-no" aria-hidden="true">03</span><span><b>Combinar a produção</b><small>Revisar a proposta antes de imprimir</small></span></summary><p>Material, acabamento, prazo e valor dependem da peça. Esta demonstração não aceita encomendas.</p></details>
- </div>
- <div class="after-faq"><div class="after-faq-title"><span class="tag">SOBRE O PROJETO</span><h3>Dúvidas rápidas</h3></div><div>
-  <details><summary>Preciso ter um arquivo 3D?</summary><p>Não para ver a demonstração. Para imprimir, é necessário um modelo próprio ou autorizado e preparado para fabricação.</p></details>
-  <details><summary>Qual é a diferença entre PLA cru e pintura à mão?</summary><p>O PLA cru é a peça na cor do filamento, sem pintura. Na opção pintada, a peça passa pelo acabamento e recebe as cores à mão.</p></details>
-  <details><summary>Posso encomendar por aqui?</summary><p>Não. Esta página mostra os conceitos, sem cadastro, pedidos ou pagamentos.</p></details>
- </div></div>
-</section></main>
-<footer><a class="wordmark" href="./">Peça<span>Viva</span><i>.</i></a><p>Protótipo • Ruiva Solar: estudo digital, ainda sem impressão física.</p><details><summary>Créditos visuais</summary><a href="https://www.pexels.com/photo/3d-printer-in-a-workshop-19588197/">Oficina</a> · <a href="https://www.pexels.com/photo/hands-applying-paint-on-a-figurine-12640857/">Pintura</a> · <a href="https://www.pexels.com/photo/close-up-of-artistic-painting-tools-on-table-33200140/">Bancada</a> · <a href="https://www.pexels.com/pt-br/license/">Licença Pexels</a></details></footer></html>
+<section class="chapter pond" id="kids" tabindex="-1" aria-labelledby="title-sapo">
+<div class="scene-copy"><p class="eyebrow">COM O SAPO</p><h3 id="title-sapo">Pequenas peças, grandes aventuras.</h3><p>Conheça bichinhos e personagens com formas arredondadas. Esta área é uma galeria de conceitos, não uma oferta de brinquedos certificados.</p><a class="pill small" href="#orcamento" data-quote="Axolote Pingo">Simular orçamento de um conceito</a></div><div class="scene-art category-scene"><img src="./assets/worlds/kids.webp" width="506" height="1024" alt="Sapo astronauta acenando junto a brinquedos coloridos" loading="lazy"></div>
+<div class="example"><div class="example-copy"><p class="eyebrow">CONCEITO · PERSONAGEM ARTICULADO</p><h4>Axolote Pingo</h4><p>Um bichinho de mesa com cauda articulada e brânquias em pétalas. A resistência e a articulação ainda precisam de teste físico.</p></div><figure class="example-art"><img src="./assets/catalog-axolote.svg" alt="Ilustração conceitual do Axolote Pingo com corpo segmentado" width="420" height="340" loading="lazy"></figure></div>
+</section>
+</div>
+</section>
+<section class="solar-story" id="ruiva-solar" aria-labelledby="solar-title">
+<div class="solar-stage">
+<div class="solar-inner shell">
+<div class="solar-words">
+<p class="eyebrow">PEÇA VIVA · FIGURA AUTORAL</p>
+<h2 id="solar-title">Ruiva Solar<span>.</span></h2>
+<p class="solar-lede" data-solar-copy>Da primeira camada ao acabamento.</p>
+<p class="solar-blurb" data-solar-description>Role para girar a figura e acompanhar a passagem do PLA cru à pintura à mão.</p>
+<div class="solar-controls" role="group" aria-label="Etapas da transformação"><button data-solar="0" aria-pressed="true" type="button">PLA cru</button><button data-solar="0.54" aria-pressed="false" type="button">Pintura</button><button data-solar="1" aria-pressed="false" type="button">Finalizada</button></div>
+<a href="#orcamento" data-quote="Ruiva Solar" class="solar-quote">Simular orçamento da Ruiva Solar</a>
+</div>
+<figure class="solar-figure"><img class="solar-fallback" src="./assets/solar-hd-pla.webp" width="576" height="672" alt="Ruiva Solar impressa em PLA cinza" loading="lazy"><canvas class="solar-canvas" width="576" height="672" aria-hidden="true" hidden></canvas></figure>
+<div class="solar-meter" aria-hidden="true"><i></i></div>
+</div></div></section>
+<section class="process shell journey" id="processo" aria-labelledby="process-title">
+<div class="journey-head"><p class="eyebrow">DO PRIMEIRO CONTATO À ENTREGA</p><h2 id="process-title">Como uma ideia ganha vida.</h2><p>Por trás de cada peça tem impressão, trabalho à mão e cuidado até ela chegar a você.</p></div>
+<ol class="journey-grid"><li><div class="step-top"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v12H3z M7 8V4h10v4 M7 13h10"/></svg><span aria-hidden="true">01</span></div><strong>Você escolhe a ideia</strong><span>Conte o que imaginou ou escolha um modelo da nossa galeria.</span></li><li><div class="step-top"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z M8 9h8 M8 13h8 M8 17h5"/></svg><span aria-hidden="true">02</span></div><strong>A gente prepara o pedido</strong><span>Analisamos cada pedido: tamanho, detalhes e como você pretende usar a peça.</span></li><li><div class="step-top"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z M7 17h10l-5-4z M12 4v5"/></svg><span aria-hidden="true">03</span></div><strong>A peça ganha forma</strong><span>Preparamos a impressão e acompanhamos a peça enquanto ela nasce, camada por camada.</span></li><li><div class="step-top"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l4-4 M8 15l9-9 2 2-9 9z M4 12h2 M14 20v-2"/></svg><span aria-hidden="true">04</span></div><strong>Acabamento artesanal</strong><span>Da impressora para a bancada: removemos os suportes e cuidamos do relevo e dos detalhes.</span></li><li><div class="step-top"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14l7-10 3 1-8 11 M11 16c0 3-2 4-7 4 2-1 0-4 3-5 2-1 3-1 4 1z"/></svg><span aria-hidden="true">05</span></div><strong>Pintura à mão</strong><span>Se você escolher a versão pintada, cada pincelada destaca as formas e dá personalidade à peça.</span></li><li><div class="step-top"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8-4 8 4v10l-8 4-8-4z M4 7l8 4 8-4 M12 11v10"/></svg><span aria-hidden="true">06</span></div><strong>Embalagem e envio</strong><span>Protegemos a peça, conferimos o pacote e despachamos para o destino combinado.</span></li><li><div class="step-top"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11h-7l-5 4v-4H4z M8 10h8"/></svg><span aria-hidden="true">07</span></div><strong>A melhor parte: chegou!</strong><span>A peça encontra seu lugar. Se quiser, manda uma foto ou conta pra gente como ficou.</span></li></ol>
+</section>
+<section class="quote shell" id="orcamento" aria-labelledby="quote-title">
+<div><p class="eyebrow">VOCÊ IMAGINA. A GENTE DÁ FORMA.</p><h2 id="quote-title">Peça seu orçamento.</h2><p>Escolha o tamanho, o acabamento e conte como imaginou a peça.</p><p class="notice"><b>Formulário de demonstração:</b> use dados fictícios. Este formulário não envia nem armazena informações.</p></div>
+<form id="quote-form" method="dialog">
+<div class="row"><label>Nome<input name="nome" required maxlength="80" placeholder="Nome de teste"></label><label>WhatsApp<input name="fone" required type="tel" inputmode="tel" maxlength="20" placeholder="(35) 90000-0000"></label></div>
+<label>E-mail<input name="email" required type="email" placeholder="teste@exemplo.com"></label>
+<div class="row"><label>Tamanho aproximado (cm)<input name="tamanho" required type="number" min="1" max="150" placeholder="Ex.: 15"></label><label>Acabamento<select name="acabamento" required><option value="">Selecione</option><option>Sem pintura</option><option>Pintura à mão</option></select></label></div>
+<label>Descrição da peça<textarea name="descricao" required maxlength="500" rows="3" placeholder="O que você gostaria de criar?"></textarea></label>
+<button class="pill submit-motion" type="submit" aria-label="Simular pedido"><span aria-hidden="true">Simular pedido</span></button><p class="quote-result" role="status" aria-atomic="true"></p>
+</form></section>
+<section class="studio shell" id="sobre" aria-labelledby="sobre-title">
+<div class="studio-layout">
+<div><p class="eyebrow">SOBRE A PEÇA VIVA</p><h2 id="sobre-title">Da impressão à última pincelada.</h2><p>A Peça Viva é um ateliê de impressão 3D e pintura à mão. Aqui, a gente explora como ideias viram decoração, colecionáveis e personagens.</p><p>No acabamento, o detalhe importa: as linhas das camadas contam como a peça nasceu; a pintura à mão dá personalidade ao relevo.</p><a href="#processo" class="inline-cta">Conhecer o processo</a></div>
+<figure class="studio-mark"><img src="./assets/marca-camadas.webp" width="840" height="560" alt="Logo colorida da Peça Viva em relevo com linhas finas de impressão" loading="lazy"><figcaption>Estudo de marca · acabamento em relevo</figcaption></figure>
+</div>
+</section>
+<section class="details-page shell" id="detalhes" aria-labelledby="details-title">
+<div><p class="eyebrow">DETALHES</p><h2 id="details-title">Antes de escolher sua peça.</h2></div>
+<div class="faq">
+<details><summary>Qual a diferença entre PLA cru e pintado?</summary><p>O PLA cru mantém a cor do filamento e deixa as camadas mais aparentes. No acabamento pintado, a cor é aplicada à mão para valorizar o relevo e os detalhes.</p></details>
+<details><summary>Posso escolher onde colocar a peça?</summary><p>Sim. Ao pedir orçamento, diga onde você quer usar a peça. Assim a gente pode avaliar o tamanho, o apoio ou a fixação mais adequados. As imagens da galeria são simulações.</p></details>
+<details><summary>O que acontece ao simular um pedido?</summary><p>Você experimenta o formulário na hora. Nesta demonstração, ele não envia nem salva dados e não gera cobrança ou encomenda.</p></details>
+</div>
+</section>
+</main>
+<dialog class="decor-dialog" id="decor-dialog" aria-labelledby="decor-dialog-title"><article class="decor-modal"><header><div><p class="eyebrow">GALERIA DE DECORAÇÃO</p><h2 id="decor-dialog-title">Brasão</h2></div><button type="button" data-decor-close autofocus aria-label="Fechar ampliação">×</button></header>
+<figure class="decor-context" data-context="parede"><img class="room-photo" alt="" width="600" height="600"><img id="decor-full" alt="" width="720" height="720"><figcaption>Simulação em ambiente</figcaption></figure>
+<div class="decor-modal-body"><div class="switch" role="group" aria-label="Ambiente"><button type="button" data-decor-view="vitrine" aria-pressed="false" hidden>Ver relevo</button><button type="button" data-decor-view="parede" aria-pressed="true">Na parede</button><button type="button" data-decor-view="comoda" aria-pressed="false">Na cômoda</button><button type="button" data-decor-view="geladeira" aria-pressed="false">Na geladeira</button></div><p data-decor-note></p><a href="#orcamento" class="inline-cta" data-decor-quote>Simular orçamento do Horizonte</a></div>
+</article></dialog>
+<footer class="shell footer"><a class="brand official-mark" href="#inicio"><img src="./assets/marca.webp" alt="Peça Viva, início" width="110" height="86"></a><span>Impressão 3D e acabamento à mão.</span><a href="#sobre">Sobre</a><a href="#detalhes">Detalhes</a><a href="#mundos">Voltar aos mundos</a></footer>
+</body></html>
